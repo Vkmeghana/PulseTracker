@@ -9,6 +9,10 @@ interface UserResponse {
   createdAt: string;
 }
 
+interface CsrfResponse {
+  token: string;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -23,6 +27,8 @@ export class App {
   readonly submitting = signal(false);
   readonly error = signal<string | null>(null);
   readonly createdUser = signal<UserResponse | null>(null);
+  readonly csrfReady = signal(false);
+  private readonly csrfToken = signal<string | null>(null);
 
   readonly registerForm = this.formBuilder.nonNullable.group({
     displayName: ['', [Validators.required, Validators.maxLength(120)]],
@@ -34,9 +40,28 @@ export class App {
     ]]
   });
 
+  constructor() {
+    this.http.get<CsrfResponse>('/api/auth/csrf').subscribe({
+      next: (response) => {
+        this.csrfToken.set(response.token);
+      this.csrfReady.set(true);
+      this.error.set(null);
+      },
+      error: (response: HttpErrorResponse) => {
+        this.error.set(`Could not obtain the security token (HTTP ${response.status}).`);
+      }
+    });
+  }
+
   register(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
+      return;
+    }
+
+    const csrfToken = this.csrfToken();
+    if (!csrfToken) {
+      this.error.set('The security token is not ready. Reload this page and try again.');
       return;
     }
 
@@ -51,7 +76,9 @@ export class App {
     this.error.set(null);
     this.createdUser.set(null);
 
-    this.http.post<UserResponse>('/api/users', request).subscribe({
+    this.http.post<UserResponse>('/api/users', request, {
+      headers: { 'X-XSRF-TOKEN': csrfToken }
+    }).subscribe({
       next: (user) => {
         this.createdUser.set(user);
         this.registerForm.reset();
@@ -63,7 +90,11 @@ export class App {
             ? 'An account with this email already exists.'
             : response.status === 400
               ? 'Check the name, email, and password requirements.'
-              : 'Could not reach the API. Check that the backend is running.'
+              : response.status === 403
+                ? 'The security token was rejected. Reload the page to get a fresh token.'
+                : response.status === 0
+                  ? 'Could not reach the API. Check that the backend is running.'
+                  : `Registration failed (HTTP ${response.status}).`
         );
         this.submitting.set(false);
       }

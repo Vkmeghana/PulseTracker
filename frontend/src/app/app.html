@@ -33,7 +33,7 @@
         <small class="field-error">Use a password between 12 and 72 characters.</small>
       }
 
-      <button type="submit" [disabled]="registerForm.invalid || submitting()">
+      <button type="submit" [disabled]="registerForm.invalid || submitting() || !csrfReady()">
         {{ submitting() ? 'Creating account…' : 'Create account' }}
       </button>
     </form>
