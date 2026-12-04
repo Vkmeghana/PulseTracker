@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #e8edf7;
+  background: #101827;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(100%, 560px);
+  padding: 36px;
+  border: 1px solid #29364a;
+  border-radius: 16px;
+  background: #182338;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.eyebrow {
+  color: #72a7ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 2rem;
+}
+
+.description,
+.details {
+  color: #aab7ca;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.success {
+  color: #a6f0cb;
+  background: #14382e;
+}
+
+.failure {
+  color: #ffc0c0;
+  background: #482626;
+}
+
+.pending {
+  color: #ffe3a1;
+  background: #40351d;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #58dc9b;
+}
+
+.details {
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}

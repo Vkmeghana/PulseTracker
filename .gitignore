@@ -1,0 +1,10 @@
+﻿node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+*.iml
+target/
+.env
+.env.*
+!.env.example
