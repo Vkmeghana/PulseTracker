@@ -14,7 +14,7 @@
 }
 
 .card {
-  width: min(100%, 560px);
+  width: min(100%, 480px);
   padding: 36px;
   border: 1px solid #29364a;
   border-radius: 16px;
@@ -34,19 +34,62 @@ h1 {
   font-size: 2rem;
 }
 
-.description,
-.details {
+.description {
+  margin-bottom: 24px;
   color: #aab7ca;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
+form {
+  display: grid;
   gap: 10px;
-  margin-top: 18px;
-  padding: 10px 14px;
-  border-radius: 999px;
+}
+
+label {
+  margin-top: 8px;
   font-weight: 700;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #42516a;
+  border-radius: 8px;
+  color: #e8edf7;
+  background: #101827;
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid #72a7ff;
+  outline-offset: 2px;
+}
+
+button {
+  margin-top: 16px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  color: #101827;
+  background: #72a7ff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.field-error {
+  color: #ffc0c0;
+}
+
+.message {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 8px;
 }
 
 .success {
@@ -57,21 +100,4 @@ h1 {
 .failure {
   color: #ffc0c0;
   background: #482626;
-}
-
-.pending {
-  color: #ffe3a1;
-  background: #40351d;
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #58dc9b;
-}
-
-.details {
-  overflow-wrap: anywhere;
-  font-size: 0.9rem;
 }

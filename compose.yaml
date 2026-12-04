@@ -1,21 +1,18 @@
-﻿services:
+﻿name: pulsetracker-sql
+
+services:
   db:
-    image: postgres:17-alpine
-    container_name: pulsetrack-db
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: pulsetrack-sqlserver
     restart: unless-stopped
     environment:
-      POSTGRES_DB: pulsetrack_dev
-      POSTGRES_USER: pulsetrack
-      POSTGRES_PASSWORD: pulsetrack_dev
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Add MSSQL_SA_PASSWORD to the root .env file}
     ports:
-      - "5432:5432"
+      - "1433:1433"
     volumes:
-      - pulsetrack-postgres:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pulsetrack -d pulsetrack_dev"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      - pulsetrack-sqlserver-data:/var/opt/mssql
 
 volumes:
-  pulsetrack-postgres:
+  pulsetrack-sqlserver-data:

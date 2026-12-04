@@ -1,20 +1,41 @@
 <main class="page">
   <section class="card">
     <p class="eyebrow">PULSETRACK</p>
-    <h1>Project foundation</h1>
-    <p class="description">Checking the connection to the PulseTrack API.</p>
+    <h1>Create your account</h1>
+    <p class="description">Register to get started with PulseTrack.</p>
 
-    @if (health(); as api) {
-      <div class="status success">
-        <span class="dot"></span>
-        API connected: {{ api.status }}
+    @if (createdUser(); as user) {
+      <div class="message success" role="status">
+        Account created for {{ user.email }}.
       </div>
-      <p class="details">Service: {{ api.service }}</p>
-      <p class="details">Response time: {{ api.timestamp }}</p>
-    } @else if (error()) {
-      <div class="status failure">{{ error() }}</div>
-    } @else {
-      <div class="status pending">Checking API…</div>
     }
+
+    @if (error(); as message) {
+      <div class="message failure" role="alert">{{ message }}</div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+      <label for="displayName">Display name</label>
+      <input id="displayName" type="text" formControlName="displayName" autocomplete="name">
+      @if (registerForm.controls.displayName.touched && registerForm.controls.displayName.invalid) {
+        <small class="field-error">Enter a name of up to 120 characters.</small>
+      }
+
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" autocomplete="email">
+      @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" autocomplete="new-password">
+      @if (registerForm.controls.password.touched && registerForm.controls.password.invalid) {
+        <small class="field-error">Use a password between 12 and 72 characters.</small>
+      }
+
+      <button type="submit" [disabled]="registerForm.invalid || submitting()">
+        {{ submitting() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
   </section>
 </main>
