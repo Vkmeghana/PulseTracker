@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# PulseTrack — Phase 1
 
 PulseTrack is a product analytics platform built with Angular, Java, Spring Boot, and PostgreSQL. Phase 1 sets up a local modular-monolith foundation; Kafka and Redis come later.
@@ -98,3 +99,7 @@ docker compose down --volumes
 ## Secrets
 
 No real credentials belong in Git. `backend/.env.example` documents the environment variable names only. The Compose credentials are explicitly local development values. Use environment variables or an untracked `.env` file for any non-local secret, and never commit it.
+=======
+# PulseTracker
+Pulse tracker to Track events of a website
+>>>>>>> a2e4d3f7267f6958c203557ed3e9f8061470c32f
